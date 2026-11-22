@@ -37,7 +37,7 @@ Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 
 ## PROGRAM:
 
-
+```
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 content = """
@@ -96,6 +96,7 @@ httpd = HTTPServer(server_address, myhandler)
 print("My webserver is running...")
 
 httpd.serve_forever()
+```
 
 ## OUTPUT:
 <img width="572" height="247" alt="image" src="https://github.com/user-attachments/assets/705d95a5-5d60-4adf-87d8-70a716f42761" />
