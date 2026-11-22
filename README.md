@@ -38,7 +38,67 @@ Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 ## PROGRAM:
 
 
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+content = """
+<html>
+<head>
+    <title>TCP/IP Protocol Suite</title>
+</head>
+<body>
+    <h2>TCP/IP Protocol Suite</h2>
+
+    <table border="1">
+        <tr>
+            <th>Layer</th>
+            <th>Protocols</th>
+        </tr>
+
+        <tr>
+            <td>Application Layer</td>
+            <td>HTTP, HTTPS, FTP, SMTP, DNS, DHCP, Telnet, SNMP</td>
+        </tr>
+
+        <tr>
+            <td>Transport Layer</td>
+            <td>TCP, UDP</td>
+        </tr>
+
+        <tr>
+            <td>Internet Layer</td>
+            <td>IP, ICMP, ARP, IGMP</td>
+        </tr>
+
+        <tr>
+            <td>Network Access Layer</td>
+            <td>Ethernet, Wi-Fi, PPP</td>
+        </tr>
+    </table>
+</body>
+</html>
+"""
+
+class myhandler(BaseHTTPRequestHandler):
+
+    def do_GET(self):
+        print("Request received")
+
+        self.send_response(200)
+        self.send_header('Content-type', 'text/html; charset=utf-8')
+        self.end_headers()
+
+        self.wfile.write(content.encode())
+
+server_address = ('', 8000)
+
+httpd = HTTPServer(server_address, myhandler)
+
+print("My webserver is running...")
+
+httpd.serve_forever()
+
 ## OUTPUT:
+<img width="572" height="247" alt="image" src="https://github.com/user-attachments/assets/705d95a5-5d60-4adf-87d8-70a716f42761" />
 
 
 ## RESULT:
