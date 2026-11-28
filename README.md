@@ -102,5 +102,8 @@ httpd.serve_forever()
 <img width="572" height="247" alt="image" src="https://github.com/user-attachments/assets/705d95a5-5d60-4adf-87d8-70a716f42761" />
 
 
+<img width="878" height="782" alt="image" src="https://github.com/user-attachments/assets/b23f51a1-65a9-43bf-9f49-81c533e862b8" />
+
+
 ## RESULT:
 The program for implementing simple webserver is executed successfully.
